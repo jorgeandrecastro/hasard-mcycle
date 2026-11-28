@@ -1,0 +1,17 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: riscv32imac-unknown-none-elf
+          components: clippy
+      - name: Build (RP2350 Hazard3 target)
+        run: cargo build --lib --target riscv32imac-unknown-none-elf
+      - name: Unit tests (host mock)
+        run: cargo test --lib
+      - name: Clippy
+        run: cargo clippy --lib --target riscv32imac-unknown-none-elf -- -D warnings
