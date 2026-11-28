@@ -96,7 +96,7 @@ Unit tests run on the host using a software mock of the CSRs:
 cargo test --lib
 ```
 
-The real implementation targets `riscv32imac-unknown-none-elf` and should be validated on hardware.
+The real implementation targets `riscv32imac-unknown-none-elf` and should be validated on hardware. On non-RISC-V targets the crate compiles with an inert stub (the counter always reads 0), so it never breaks `cargo check`/`cargo test` on a PC.
 
 ## Contributing
 

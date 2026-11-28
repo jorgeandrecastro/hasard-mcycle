@@ -33,16 +33,13 @@
 //!   executes the code. Each core has its own counter.
 //! * On the RP2350, `mcycle` may be inhibited at reset: call [`enable`]
 //!   once before use.
-//! * Build for `riscv32imac-unknown-none-elf`. On other targets the crate
-//!   only compiles in test mode (with a software mock).
+//! * Build for `riscv32imac-unknown-none-elf`. On other targets (e.g. your PC)
+//!   the crate compiles with an inert stub (counter always 0) so that
+//!   `cargo check` / `cargo doc` / `cargo test` work; unit tests use a
+//!   software mock.
 
 #![cfg_attr(not(test), no_std)]
 #![deny(missing_docs)]
-
-#[cfg(not(any(target_arch = "riscv32", test)))]
-compile_error!(
-    "hazard3-mcycle only supports RISC-V (riscv32imac-unknown-none-elf, RP2350 Hazard3 cores)."
-);
 
 // ---------------------------------------------------------------------------
 // Low-level CSR access
@@ -93,6 +90,32 @@ mod csr {
         let v: u32;
         unsafe { asm!("csrr {0}, 0x320", out(reg) v, options(nostack)) };
         v & 1 != 0
+    }
+}
+
+/// Inert stub for non-RISC-V hosts (so `cargo check`, `cargo doc`, examples and
+/// doctests compile on a PC). Counter always reads 0; it is NOT a real timer.
+#[cfg(all(not(target_arch = "riscv32"), not(test)))]
+mod csr {
+    #[inline(always)]
+    pub fn read_low() -> u32 {
+        0
+    }
+    #[inline(always)]
+    pub fn read_high() -> u32 {
+        0
+    }
+    #[inline(always)]
+    pub fn write_low(_v: u32) {}
+    #[inline(always)]
+    pub fn write_high(_v: u32) {}
+    #[inline(always)]
+    pub fn inhibit_cycle() {}
+    #[inline(always)]
+    pub fn allow_cycle() {}
+    #[inline(always)]
+    pub fn is_inhibited() -> bool {
+        false
     }
 }
 
