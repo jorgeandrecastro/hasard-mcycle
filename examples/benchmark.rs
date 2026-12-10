@@ -1,7 +1,7 @@
 // Example snippet (adapt to your own RP2350 project, e.g. with rp235x-hal).
 // It needs your board's runtime and entry point, so it only builds a stub here.
 //
-// use hazard3_mcycle as mcycle;
+// use hasard_mcycle as mcycle;
 //
 // fn bench() {
 //     mcycle::enable();

@@ -1,15 +1,15 @@
 [package]
-name = "hazard3-mcycle"
+name = "hasard-mcycle"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.70"
+rust-version = "1.85"
 authors = ["jorgeandrecastro"]
-description = "Minimal no_std clock cycle counter (mcycle CSR) for the Hazard3 RISC-V cores of the RP2350"
-repository = "https://github.com/jorgeandrecastro/hazard3-mcycle"
-documentation = "https://docs.rs/hazard3-mcycle"
+description = "Minimal no_std clock cycle counter (mcycle CSR) for the Hasard RISC-V cores of the RP2350"
+repository = "https://github.com/jorgeandrecastro/hasard-mcycle"
+documentation = "https://docs.rs/hasard-mcycle"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
-keywords = ["rp2350", "riscv", "hazard3", "cycles", "no-std"]
+keywords = ["rp2350", "riscv", "hasard", "cycles", "no-std"]
 categories = ["embedded", "no-std", "hardware-support"]
 exclude = [".github/"]
 

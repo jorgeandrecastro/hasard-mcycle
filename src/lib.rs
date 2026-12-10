@@ -1,7 +1,7 @@
-//! # hazard3-mcycle
+//! # hasard-mcycle
 //!
 //! Minimal, zero-dependency, `no_std` clock cycle counter for the
-//! **Hazard3 RISC-V cores of the RP2350** (Raspberry Pi Pico 2, etc.).
+//! **Hasard RISC-V cores of the RP2350** (Raspberry Pi Pico 2, etc.).
 //!
 //! It wraps the 64-bit `mcycle`/`mcycleh` machine CSRs and the
 //! `mcountinhibit` CSR, and gives you a small API to:
@@ -15,7 +15,7 @@
 //! ## Quick example
 //!
 //! ```ignore
-//! use hazard3_mcycle as mcycle;
+//! use hasard_mcycle as mcycle;
 //!
 //! mcycle::enable();
 //!
@@ -29,7 +29,7 @@
 //!
 //! ## Notes
 //!
-//! * The counter counts **core clock cycles** of the Hazard3 core that
+//! * The counter counts **core clock cycles** of the Hasard core that
 //!   executes the code. Each core has its own counter.
 //! * On the RP2350, `mcycle` may be inhibited at reset: call [`enable`]
 //!   once before use.

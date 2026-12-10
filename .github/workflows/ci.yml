@@ -9,7 +9,7 @@ jobs:
         with:
           targets: riscv32imac-unknown-none-elf
           components: clippy
-      - name: Build (RP2350 Hazard3 target)
+      - name: Build (RP2350 Hasard target)
         run: cargo build --lib --target riscv32imac-unknown-none-elf
       - name: Unit tests (host mock)
         run: cargo test --lib
